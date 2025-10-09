@@ -1,0 +1,48 @@
+name: 'Delete Tonic Ephemeral Database'
+description: 'Delete an ephemeral database in Tonic Ephemeral'
+author: 'Tonic.ai'
+branding:
+  icon: 'trash-2'
+  color: 'red'
+inputs:
+  ephemeral-api:
+    description: 'Tonic Ephemeral API URL (e.g., https://ephemeral.tonic.ai)'
+    required: false
+    default: 'https://ephemeral.tonic.ai'
+  ephemeral-api-key:
+    description: 'Tonic Ephemeral API key for authentication'
+    required: true
+  database-entity-id:
+    description: 'Database entity ID to delete'
+    required: true
+runs:
+  using: 'composite'
+  steps:
+    - name: Delete ephemeral database
+      id: delete-database
+      shell: bash
+      run: |
+        echo "Deleting ephemeral database ${{ inputs.database-entity-id }}"
+
+        # Make DELETE request to the Ephemeral API
+        http_code=$(curl -s -w "%{http_code}" -o /tmp/response.json -X DELETE \
+          "${{ inputs.ephemeral-api }}/api/database/${{ inputs.database-entity-id }}" \
+          -H "Authorization: apikey ${{ inputs.ephemeral-api-key }}")
+
+        echo "HTTP Status Code: $http_code"
+
+        # Check the response
+        if [ "$http_code" -eq 200 ] || [ "$http_code" -eq 204 ]; then
+          echo "Ephemeral database ${{ inputs.database-entity-id }} deleted successfully"
+        elif [ "$http_code" -eq 404 ]; then
+          echo "Ephemeral database ${{ inputs.database-entity-id }} not found (already deleted)"
+        else
+          echo "Error: Failed to delete ephemeral database. HTTP $http_code"
+          if [ -f /tmp/response.json ]; then
+            cat /tmp/response.json
+          fi
+          exit 1
+        fi
+
+        # Clean up temp file
+        rm -f /tmp/response.json

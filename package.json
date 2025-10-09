@@ -1,0 +1,22 @@
+{
+  "name": "@tonic/delete-ephemeral-database",
+  "version": "1.0.0",
+  "description": "GitHub Action to delete ephemeral databases in Tonic Ephemeral",
+  "main": "index.js",
+  "keywords": [
+    "github-action",
+    "tonic",
+    "ephemeral",
+    "database",
+    "cleanup"
+  ],
+  "author": "Tonic.ai",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/yourrepo.git"
+  },
+  "dependencies": {
+    "@actions/core": "^1.10.0"
+  }
+}
