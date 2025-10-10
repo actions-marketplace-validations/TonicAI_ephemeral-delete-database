@@ -32,7 +32,7 @@ runs:
         echo "HTTP Status Code: $http_code"
 
         # Check the response
-        if [ "$http_code" -eq 200 ] || [ "$http_code" -eq 204 ]; then
+        if [ "$http_code" -eq 200 ] || [ "$http_code" -eq 202 ] || [ "$http_code" -eq 204 ]; then
           echo "Ephemeral database ${{ inputs.database-entity-id }} deleted successfully"
         elif [ "$http_code" -eq 404 ]; then
           echo "Ephemeral database ${{ inputs.database-entity-id }} not found (already deleted)"
