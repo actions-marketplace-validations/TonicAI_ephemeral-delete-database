@@ -71,7 +71,7 @@ jobs:
 
 ### Success Cases
 
-- **200**: Database deleted successfully
+- **202**: Database deleted successfully
 - **404**: Database not found (already deleted) - logs info message and succeeds
 
 ## License
