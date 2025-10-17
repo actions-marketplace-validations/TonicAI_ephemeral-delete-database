@@ -5,7 +5,7 @@ branding:
   icon: 'trash-2'
   color: 'red'
 inputs:
-  ephemeral-api:
+  ephemeral-url:
     description: 'Tonic Ephemeral API URL (e.g., https://ephemeral.tonic.ai)'
     required: false
     default: 'https://ephemeral.tonic.ai'
@@ -26,7 +26,7 @@ runs:
 
         # Make DELETE request to the Ephemeral API
         http_code=$(curl -s -w "%{http_code}" -o /tmp/response.json -X DELETE \
-          "${{ inputs.ephemeral-api }}/api/database/${{ inputs.database-entity-id }}" \
+          "${{ inputs.ephemeral-url }}/api/database/${{ inputs.database-entity-id }}" \
           -H "Authorization: apikey ${{ inputs.ephemeral-api-key }}")
 
         echo "HTTP Status Code: $http_code"

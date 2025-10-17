@@ -22,7 +22,7 @@ This action allows you to clean up ephemeral databases as part of your CI/CD pip
 - name: Delete ephemeral database
   uses: ./.github/actions/structural/delete-ephemeral-database
   with:
-    ephemeral-api: 'https://your-instance.ephemeral.ai'
+    ephemeral-url: 'https://your-instance.ephemeral.ai'
     ephemeral-api-key: ${{ secrets.EPHEMERAL_API_KEY }}
     database-entity-id: ${{ steps.create-db.outputs.database-id }}
 ```
@@ -63,7 +63,7 @@ jobs:
 
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
-| `ephemeral-api` | Tonic Ephemeral API URL (e.g., `https://ephemeral.tonic.ai`) | No | `https://ephemeral.tonic.ai` |
+| `ephemeral-url` | Tonic Ephemeral API URL (e.g., `https://ephemeral.tonic.ai`) | No | `https://ephemeral.tonic.ai` |
 | `ephemeral-api-key` | API key for authentication. Store as secret. | Yes | - |
 | `database-entity-id` | Database entity ID to delete | Yes | - |
 
