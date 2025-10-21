@@ -27,7 +27,10 @@ runs:
         # Make DELETE request to the Ephemeral API
         http_code=$(curl -s -w "%{http_code}" -o /tmp/response.json -X DELETE \
           "${{ inputs.ephemeral-url }}/api/database/${{ inputs.database-entity-id }}" \
-          -H "Authorization: apikey ${{ inputs.ephemeral-api-key }}")
+          -H "Authorization: apikey ${{ inputs.ephemeral-api-key }}" \
+          -H "User-Agent: Tonic-Github-Action" \
+          -H "X-GitHub-Action: delete-ephemeral-database" \
+          -H "X-GitHub-Action-Version: 1.0.0")
 
         echo "HTTP Status Code: $http_code"
 
