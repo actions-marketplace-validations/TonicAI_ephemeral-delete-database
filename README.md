@@ -1,16 +1,21 @@
-# Delete Tonic Ephemeral Database
+# Delete a Tonic Ephemeral database
 
-A GitHub Action that deletes a database in Tonic Ephemeral. Completes successfully if the database was found or deleted or if database was not found.
+A GitHub action that deletes a database from Tonic Ephemeral.
+
+Completes successfully if either:
+
+- The database was found and deleted.
+- The database was not found.
 
 ## Inputs
 
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
-| `ephemeral-url` | Tonic Ephemeral API URL (e.g., `https://ephemeral.tonic.ai`) | No | `https://ephemeral.tonic.ai` |
-| `ephemeral-api-key` | API key for authentication. Store as secret. | Yes | - |
-| `database-entity-id` | Database entity ID to delete | Yes | - |
+| `ephemeral-url` | URL to the Tonic Ephemeral API. For example: `https://ephemeral.tonic.ai` | No | `https://ephemeral.tonic.ai` |
+| `ephemeral-api-key` | API key for authentication. Stored as a secret. | Yes | - |
+| `database-entity-id` | Identifier of the database to delete. | Yes | - |
 
-### Usage Example
+### Usage example
 
 ```yaml
 - name: Delete ephemeral database
