@@ -14,7 +14,7 @@ A GitHub Action that deletes a database in Tonic Ephemeral. Completes successful
 
 ```yaml
 - name: Delete ephemeral database
-  uses: TonicAI/delete-ephemeral-database
+  uses: TonicAI/delete-ephemeral-database@v1
   with:
     ephemeral-api-key: ${{ secrets.EPHEMERAL_API_KEY }}
     database-entity-id: ${{ steps.create-db.outputs.database-id }}
