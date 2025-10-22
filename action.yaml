@@ -1,9 +1,9 @@
 name: 'Delete Tonic Ephemeral Database'
-description: 'Delete an ephemeral database in Tonic Ephemeral'
+description: 'Deletes a database in Tonic Ephemeral'
 author: 'Tonic AI'
 branding:
   icon: 'trash-2'
-  color: 'red'
+  color: 'purple'
 inputs:
   ephemeral-url:
     description: 'Tonic Ephemeral API URL (e.g., https://ephemeral.tonic.ai)'
